@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const SECRET_KEY = process.env.JWT_SECRET || "secret";
 
 // Register new user
-app.post('/register', async (req, res) => {
+const register = async (req, res) => {
   const { username, password } = req.body;
 
   try {
@@ -19,10 +19,10 @@ app.post('/register', async (req, res) => {
     console.error(err);
     res.status(500).json({ message: 'Registration error' });
   }
-});
+};
 
 // Login
-app.post('/login', async (req, res) => {
+const login = async (req, res) => {
     const { username, password } = req.body;
 
     try {
@@ -44,7 +44,7 @@ app.post('/login', async (req, res) => {
         console.error(err);
         res.status(500).json({message: 'Login Error'})
     }
-});
+};
 
 module.exports = {
   login,
